@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env*
+.streamlit/secrets.toml
+storage/
+analysis/
+*.log
+*.zip
+*.csv
+!Historic_data/SOXX_Historical_full_history.csv
