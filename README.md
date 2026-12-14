@@ -1,6 +1,9 @@
 # All Planet Scan v2
 
-Standalone Streamlit scanner for SOXX. Choose a date range and one CSV format:
+[Open All Planet Scan v2](https://varunseth06.github.io/all-planet-scan-v2/)
+
+Standalone SOXX scanner with browser and Streamlit interfaces.
+Choose a date range and one CSV format:
 
 * **Rule-analysis** (default): receiver matrix and market actuals.
 * **Full matrix SOXX 12:00**: strict noon chart and expanded detail.
@@ -12,7 +15,24 @@ are not fabricated. Uploads and generated artifacts are temporary per scan.
 They are not committed to GitHub. A public deployment allows visitors to
 run the scanner and obtain historical data in its exports.
 
-## Run locally
+## Browser deployment
+
+GitHub Pages serves `main:/docs`. Browser scans run in a separate Web Worker
+with Pyodide 0.27.7 (CPython 3.12), NumPy 2.0.2, pandas 2.2.3, and
+PySwissEph 2.10.3.2. The first run downloads about 24 MB. The web page
+does not send selected intraday CSVs to a backend. Cancelling the scan
+terminates the worker. Keep the tab open until the download is saved.
+Small floating-point differences in ephemeris output and differences
+in paths and provenance hashes can occur across platforms.
+
+After editing Python scanner modules or updating SOXX, run
+`python3 build_web.py` and commit the generated `docs/engine.zip` and
+`docs/close.json` along with the sources. The ZIP is internal to the Python
+runtime. Each scan offers exactly one CSV. Preview the web build with
+`python3 -m http.server 8642 --directory docs --bind 127.0.0.1`.
+See [runtime sources and licenses](docs/credits.txt).
+
+## Run Streamlit locally
 
 Use Python 3.11 on Linux for the prebuilt Swiss Ephemeris package.
 

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline';">
+  <title>All Planet Scan v2 | SOXX</title>
+  <link rel="icon" href="icons/orbit.svg">
+  <link rel="stylesheet" href="scan.css">
+  <script src="scan.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <h1><img class="logo" src="icons/orbit.svg" alt="">All Planet Scan <small>v2</small></h1>
+    <a href="https://github.com/varunseth06/all-planet-scan-v2" target="_blank" rel="noopener"><img src="icons/github.svg" alt="">GitHub</a>
+  </div></header>
+  <main class="wrap">
+    <form id="scanner">
+      <fieldset id="settings">
+        <div class="heading"><h2>Scan range</h2><span id="span"></span></div>
+        <div class="dates">
+          <label>Start date<input id="start" type="date" value="2025-02-15" min="1970-01-01" max="2500-12-31" required></label>
+          <img src="icons/arrow-right.svg" alt="">
+          <label>End date<input id="end" type="date" value="2025-04-15" min="1970-01-01" max="2500-12-31" required></label>
+        </div>
+        <figure id="history">
+          <figcaption><strong>SOXX</strong> Daily close <span id="quote"></span></figcaption>
+          <canvas id="chart" role="img" aria-label="SOXX close prices in the selected range"></canvas>
+        </figure>
+        <div class="heading"><h2 id="format">CSV export</h2></div>
+        <div class="modes" role="radiogroup" aria-labelledby="format">
+          <label><img src="icons/file-text.svg" alt="">Rule-analysis CSV<input type="radio" name="mode" value="rule" checked></label>
+          <label><img src="icons/table-2.svg" alt="">Full matrix SOXX 12:00 CSV<input type="radio" name="mode" value="matrix"></label>
+          <label><img src="icons/chart-candlestick.svg" alt="">Intraday event-reaction CSV<input type="radio" name="mode" value="intraday"></label>
+        </div>
+        <label id="fileRow" hidden>SOXX intraday OHLCV CSV (1 or 5 minutes)<input id="file" type="file" accept=".csv,text/csv"></label>
+      </fieldset>
+      <div class="actions">
+        <span class="muted"><img src="icons/shield-check.svg" alt="">Local processing in this browser</span>
+        <button id="run" type="submit"><img src="icons/scan-line.svg" alt="">Run Scan</button>
+        <button id="cancel" class="secondary" type="button" hidden><img src="icons/x.svg" alt="">Cancel Scan</button>
+      </div>
+    </form>
+    <p id="notice" role="alert" hidden></p>
+    <section id="progress" hidden>
+      <div class="heading"><strong id="stage" role="status"></strong><span id="percent"></span></div>
+      <progress id="bar" max="1" aria-label="Scan progress"></progress>
+      <div class="details"><span id="detail"></span><span id="elapsed"></span></div>
+    </section>
+    <section id="result" hidden>
+      <div class="heading">
+        <div><h2>Scan complete</h2><span id="stats"></span></div>
+        <a id="download" class="button" download><img src="icons/download.svg" alt=""><span id="downloadLabel"></span></a>
+      </div>
+      <details><summary id="preview"></summary><div class="scroll"><table id="table"></table></div></details>
+    </section>
+    <footer><span>SOXX daily data &middot; Jul 13, 2001 to Jun 2, 2026</span><a href="credits.txt">Open-source credits</a></footer>
+  </main>
+</body>
+</html>

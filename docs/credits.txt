@@ -1,0 +1,20 @@
+All Planet Scan v2
+Source and build instructions: https://github.com/varunseth06/all-planet-scan-v2
+The browser worker runs the same Python scanner as the Streamlit package.
+SOXX daily data is bundled separately from the runtime.
+
+Pyodide 0.27.7, MPL 2.0. License: vendor/LICENSE-pyodide.txt
+https://github.com/pyodide/pyodide/tree/0.27.7
+The matching CPython runtime, NumPy, pandas, pytz, python-dateutil, six
+and tzdata packages retain their original licenses in the distributed archives.
+Package versions and hashes: vendor/pyodide-lock.json
+
+Swiss Ephemeris by Astrodienst AG and PySwissEph by Stanislas Marquis,
+AGPL-3.0. Full license: vendor/LICENSE-pyswisseph.txt
+Sources: https://github.com/astrorigin/pyswisseph/tree/v2.10.03.2
+WebAssembly build and recipe:
+https://github.com/git-chonghan/vedic-chart-plot/tree/1173624375cc12452a69032178af1aa273333548
+PySwissEph 2.10.3.2 wheel SHA256:
+85a54be2d49f3bb7f2aad04dfdf9c433d0671d1532f521bcfb55d13cb141671f
+
+Lucide 0.468.0, https://lucide.dev. License: icons/LICENSE.txt

@@ -8,5 +8,7 @@ storage/
 analysis/
 *.log
 *.zip
+!docs/vendor/python_stdlib.zip
+!docs/engine.zip
 *.csv
 !Historic_data/SOXX_Historical_full_history.csv
